@@ -75,12 +75,21 @@ overlay:
 
 Fluss-Schlüssel: `primary_vl`, `primary_rl`, `circ`, `soft`, `z1_vl`, `z1_rl`, `z2_vl`, `z2_rl`. Pumpen: `primary`, `z1`, `z2`, `circ`.
 
-## Installation über HACS
+## Installation über den Marketplace
 
-1. HACS öffnen → oben rechts ⋮ → **Benutzerdefinierte Repositories**
+1. In Home Assistant **Einstellungen → Marketplace** öffnen (bis HA 2026.10: HACS)
+2. Nach **„HA Heatpump Flow Card“** suchen → **Herunterladen**
+3. Browser neu laden (Strg+F5)
+
+<details>
+<summary>Falls die Karte (noch) nicht im Katalog auftaucht: als benutzerdefiniertes Repository hinzufügen</summary>
+
+1. Marketplace bzw. HACS öffnen → oben rechts ⋮ → **Benutzerdefinierte Repositories**
 2. Repository: `https://github.com/IngoPodolak/heatpump-flow-card`, Typ: **Dashboard**
 3. „HA Heatpump Flow Card“ suchen → **Herunterladen**
 4. Browser neu laden (Strg+F5)
+
+</details>
 
 ## Manuelle Installation
 

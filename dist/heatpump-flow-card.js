@@ -5,7 +5,7 @@
  * https://github.com/IngoPodolak/heatpump-flow-card
  */
 
-const HP_VERSION = "1.12.3";
+const HP_VERSION = "1.12.4";
 
 /* ====================== Übersetzungen ====================== */
 const HP_I18N = {
@@ -1082,6 +1082,11 @@ class HeatpumpFlowCard extends HTMLElement {
     const pick = (grp) => ({ ...def[grp], ...(ov[grp] || {}) });
     const L = pick("labels"), F = pick("flows"), P = pick("pumps"), E = pick("emitters");
     const one = (k) => (ov[k] !== undefined ? ov[k] : def[k]);
+    /* Werte aus "overlay" landen in Attributen: nur bekannte Ausrichtungen und Optionsnamen zulassen */
+    const anc = (a, d = "middle") => (["start", "middle", "end"].includes(a) ? a : d);
+    const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+    const known = (k) => typeof k === "string" && /^[a-z][a-z0-9_]*$/.test(k) &&
+      (own(HP_IMG_DEFAULT.labels, k) || own(HP_I18N.de.lbl, k) || /^zone\d_(vl_temp|rl_temp|pump_speed|pump|mixer)$/.test(k));
     const X = (p) => (Number(p) * W) / 100, Y = (p) => (Number(p) * IH) / 100;
     const pts = (s) => String(s).trim().split(/\s+/).map((pr) => pr.split(",").map(Number)).filter((a) => a.length === 2 && !a.some(isNaN));
     const dOf = (s) => pts(s).map(([x, y], n) => `${n ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join(" ");
@@ -1206,8 +1211,8 @@ class HeatpumpFlowCard extends HTMLElement {
     const pref = { dhw_setpoint: T.set + " " };
     const spdFlag = { pump_speed: "primary", zone1_pump_speed: "z1", zone2_pump_speed: "z2" };
     const skip = ["softener", "softener2", "softener3", "leak", "indoor_temp", "outdoor_temp", "zone1_mixer", "bypass_valve"];
-    const labels = Object.entries(L).filter(([k, p]) => !skip.includes(k) && has(k) && Array.isArray(p)).map(([k, p]) => {
-      const x = X(p[0]), y = Y(p[1]), anchor = p[2] || "middle";
+    const labels = Object.entries(L).filter(([k, p]) => known(k) && !skip.includes(k) && has(k) && Array.isArray(p)).map(([k, p]) => {
+      const x = X(p[0]), y = Y(p[1]), anchor = anc(p[2]);
       if (tags[k]) {
         const [cls, pre] = tags[k];
         return `<g class="tag ${cls}" data-cx="${x}"${ek(k)}><rect x="${x - 40}" y="${y - 14}" width="80" height="28" rx="14"/>
@@ -1235,22 +1240,22 @@ class HeatpumpFlowCard extends HTMLElement {
 
     /* Beschriftungen (in der gewählten Sprache) */
     const CP = pick("captions");
-    const cap = (k, txt, cls = "ovcap") => CP[k] ? `<text ${halo} class="${cls}" x="${X(CP[k][0])}" y="${Y(CP[k][1])}" text-anchor="${CP[k][2] || "middle"}">${esc(txt)}</text>` : "";
+    const cap = (k, txt, cls = "ovcap") => CP[k] ? `<text ${halo} class="${cls}" x="${X(CP[k][0])}" y="${Y(CP[k][1])}" text-anchor="${anc(CP[k][2])}">${esc(txt)}</text>` : "";
     const emitName = (i, kind) => c[`zone${i}_name`] || (kind === "floor" ? T.floor : T.radiator);
     let captions = cap("primary", T.primary) + cap("primary2", T.heatpump, "ovcap small") + cap("dhw", T.dhw) +
       cap("unit", T.unit) + cap("tank", T.tank) + cap("emitter", emitName(1, floor ? "floor" : "radiator"));
-    if (c.softener && CP.softener) captions += `<text ${halo} class="ovcap small softgrp-cap" x="${X(CP.softener[0])}" y="${Y(CP.softener[1])}" text-anchor="${CP.softener[2] || "end"}">${esc(T.softener)}</text>`;
+    if (c.softener && CP.softener) captions += `<text ${halo} class="ovcap small softgrp-cap" x="${X(CP.softener[0])}" y="${Y(CP.softener[1])}" text-anchor="${anc(CP.softener[2], "end")}">${esc(T.softener)}</text>`;
 
     /* Enthärtung: Werte + Leckageschutz */
     let soft = "";
     if (c.softener) {
       const sp = L.softener || [99, 39.4, "end"], sp2 = L.softener2 || [99, 50.4, "end"], lp = L.leak || [83.4, 42.45];
       const [r1, r2] = hpSoftRows(has, ek, T, "ovl");
-      const row = (r, q) => r ? `<text ${halo} class="ovt small2 soft-row" x="${X(q[0])}" y="${Y(q[1])}" text-anchor="${q[2] || "end"}">${r}</text>` : "";
+      const row = (r, q) => r ? `<text ${halo} class="ovt small2 soft-row" x="${X(q[0])}" y="${Y(q[1])}" text-anchor="${anc(q[2], "end")}">${r}</text>` : "";
       const lk = has("leak_alarm") ? "leak_alarm" : has("leak_valve") ? "leak_valve" : has("softener_status") ? "softener_status" : null;
       const sp3 = L.softener3 || [lp[0], lp[1] + 4.2, "middle"];
       soft = `<g class="softgrp">${row(r1, sp)}${row(r2, sp2)}${lk ? hpShield(X(lp[0]), Y(lp[1]), lk, ek) : ""}
-        <text ${halo} class="ovt small2 softstat" data-lines="1" x="${X(sp3[0])}" y="${Y(sp3[1])}" text-anchor="${sp3[2] || "end"}"${ek(has("softener_status") ? "softener_status" : has("softener_vacation") ? "softener_vacation" : null)}></text></g>`;
+        <text ${halo} class="ovt small2 softstat" data-lines="1" x="${X(sp3[0])}" y="${Y(sp3[1])}" text-anchor="${anc(sp3[2], "end")}"${ek(has("softener_status") ? "softener_status" : has("softener_vacation") ? "softener_vacation" : null)}></text></g>`;
     }
 
     /* Positionier-Raster */
