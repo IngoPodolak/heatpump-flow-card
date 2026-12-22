@@ -26,7 +26,9 @@ Oben links: mit Enthärtung und Leckageschutz. Unten rechts: Abtauen aktiv, Absp
 - Sprachen: Deutsch, English, Français, Nederlands, Italiano
 - Speicher mit Innengerät, Wärmetauscher-Wendel mit temperaturabhängiger Färbung, senkrechtem Heizstab und Mischer
 - Warmwasser mit Zirkulationspumpe, Sollwert, Speicherüberhöhung (leistungsstark)
-- Wärmeverteilung wählbar: **Heizkörper**, **Fußbodenheizung** oder **beides** (2 Heizkreise mit Pumpe und Mischer)
+- Wärmeverteilung wählbar: **Heizkörper**, **Fußbodenheizung**, **beides** (2 Heizkreise mit Pumpe und Mischer) oder **mehrere Heizkreise** (2–4, je Kreis Heizkörper oder FBH)
+- Mehrstufiger Heizstab: bis zu 3 Stufen, jede Stufe leuchtet als eigenes Segment, der Chip zeigt z. B. „Heizstab 2/3“
+- Pumpen mit Leistung in % und/oder Drehzahl; Speicherpumpe wahlweise statt oder zusätzlich zur Mischerstellung
 - Strom, Wärme, COP, Betriebsmodus und SG-Ready in der unteren Leiste
 - Alle Datenpunkte im visuellen Editor auswählbar, nicht belegte werden ausgeblendet
 - Klick auf einen Wert öffnet den Detail-Dialog der Entität
@@ -104,7 +106,8 @@ Ein vollständiges YAML-Beispiel für die Altherma 4 steht in [`beispiel-konfigu
 | Option | Beschreibung |
 |---|---|
 | `title` | Titel (optional) |
-| `heating_type` | `radiator`, `floor` oder `both` |
+| `heating_type` | `radiator`, `floor`, `both` oder `multi` (mehrere Heizkreise) |
+| `zone_count` | Anzahl Heizkreise bei `multi`: `2`, `3` oder `4` (Standard 3) |
 | `language` | `auto` (HA-Sprache), `de`, `en`, `fr`, `nl`, `it` |
 | `softener` | `true` = Strang „Enthärtung“ anzeigen |
 | `softener_flow` | Aktueller Durchfluss (l/h) |
@@ -120,21 +123,25 @@ Ein vollständiges YAML-Beispiel für die Altherma 4 steht in [`beispiel-konfigu
 | `overlay` | Positionen im Bild-Modus anpassen (siehe oben) |
 | `theme_background` | `true` = Hintergrund vom HA-Theme statt dunkel |
 | `zone1_mixer` | Mischer Speicher im Innengerät (Stellung), beschriftet mit „Speicher“ |
+| `dhw_pump_speed` | Speicherpumpe (Leistung oder Drehzahl) – unter „Speicher“, statt oder zusätzlich zur Mischerstellung |
 | `bypass_valve` | Zweiter Mischer im Innengerät (Stellung), beschriftet mit „Bypass“ |
 | `outdoor_temp`, `indoor_temp` | Außen-/Innentemperatur |
 | `indoor_setpoint` | Solltemperatur innen (unter dem Haus) – Sensor, Zahl oder Klima-Entität |
 | `compressor` | Verdichter läuft |
 | `defrost` | Abtauen aktiv |
 | `vl_temp`, `rl_temp` | Vor-/Rücklauf Wärmepumpe |
-| `pump`, `pump_speed` | Umwälzpumpe läuft / Leistung in % |
+| `pump`, `pump_speed` | Umwälzpumpe läuft / Leistung in % (oder Drehzahl) |
+| `pump_rpm` | Zusätzlicher zweiter Wert, z. B. Drehzahl in U/min |
 | `pressure` | Druck im Heizsystem |
 | `power`, `heat_power`, `cop`, `mode` | Strom, Wärme, COP, Betriebsmodus |
 | `sg_ready` | SG-Ready-Zustand in der unteren Leiste; Stufe 1–4 bzw. `forced_off` / `free_running` / `recommended_on` / `forced_on` wird als Wort angezeigt (Sperre, Normal, Empfehlung, Anlaufbefehl) |
 | `dhw_temp`, `dhw_setpoint` | Brauchwasser Ist / Soll |
 | `tank_top_temp`, `tank_bottom_temp` | Speicher oben / unten |
-| `dhw_active`, `dhw_boost`, `heater_rod`, `circulation` | WW-Bereitung, Überhöhung, Heizstab, Zirkulation |
-| `zone1_name`, `zone1_vl_temp`, `zone1_rl_temp`, `zone1_pump`, `zone1_pump_speed` | Heizkreis 1 |
-| `zone2_…`, `zone2_mixer` | Heizkreis 2 (nur bei `both`), mit eigenem Mischer |
+| `dhw_active`, `dhw_boost`, `heater_rod`, `circulation` | WW-Bereitung, Überhöhung, Heizstab (Stufe 1), Zirkulation |
+| `heater_rod_2`, `heater_rod_3` | Weitere Heizstab-Stufen (optional) – je Stufe ein Segment im Heizstab |
+| `zone1_name`, `zone1_vl_temp`, `zone1_rl_temp`, `zone1_pump`, `zone1_pump_speed`, `zone1_pump_rpm` | Heizkreis 1 |
+| `zone2_…` bis `zone4_…`, `zoneN_mixer` | Heizkreise 2–4 (bei `both` bzw. `multi`), ab Kreis 2 mit eigenem Mischer |
+| `zone1_type` … `zone4_type` | Bei `multi`: `radiator` oder `floor` je Heizkreis |
 
 Ein-/Aus-Datenpunkte akzeptieren `binary_sensor`, `switch`, `input_boolean` oder Zahlen-Sensoren (> 0 = an).
 Ist für einen Heizkreis keine Pumpe gewählt, gilt er als aktiv, wenn die Umwälzpumpe läuft und keine Brauchwasserbereitung aktiv ist.

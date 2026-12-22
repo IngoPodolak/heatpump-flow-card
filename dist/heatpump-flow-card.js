@@ -5,7 +5,7 @@
  * https://github.com/IngoPodolak/heatpump-flow-card
  */
 
-const HP_VERSION = "1.12.4";
+const HP_VERSION = "1.13.0";
 
 /* ====================== Übersetzungen ====================== */
 const HP_I18N = {
@@ -22,22 +22,24 @@ const HP_I18N = {
     },
     ui: {upload: "Bild hochladen", media: "Aus Medien wählen", search: "Bilder suchen …", loading: "Lade Bilder …", no_images: "Keine Bilder in den Medien gefunden.", no_match: "Keine Treffer.", uploading: "Lade hoch …", uploaded: "Hochgeladen ✓", upload_failed: "Upload fehlgeschlagen – ist die Integration „Image Upload“ (Teil von default_config) aktiv?", selected: "Ausgewählt:", positions: "Positionen im Bild" },
     sec: { hp: "Wärmepumpe (Außengerät & Primärkreis)", dhw: "Speicher, Innengerät & Warmwasser", soft: "Enthärtung & Leckageschutz", energy: "Energie & Status (untere Leiste)", zone: "Heizkreis", img: "Hintergrund" },
-    opt: { radiator: "Heizkörper", floor: "Fußbodenheizung", both: "Heizkörper + Fußbodenheizung (2 Heizkreise)", auto: "Automatisch (HA-Sprache)", bg_drawn: "Gezeichnete Grafik", bg_altherma: "Bild: Daikin Altherma 4 (integriert)", bg_custom: "Eigenes Bild (Upload, URL oder Medien)" },
+    opt: { radiator: "Heizkörper", floor: "Fußbodenheizung", both: "Heizkörper + Fußbodenheizung (2 Heizkreise)", multi: "Mehrere Heizkreise (2–4, je Heizkörper oder FBH)", auto: "Automatisch (HA-Sprache)", bg_drawn: "Gezeichnete Grafik", bg_altherma: "Bild: Daikin Altherma 4 (integriert)", bg_custom: "Eigenes Bild (Upload, URL oder Medien)" },
     lbl: {
+      zone_count: "Anzahl Heizkreise", ztype: "Art", zrpm: "Pumpe Drehzahl (zusätzlich)", pump_rpm: "Umwälzpumpe Drehzahl (zusätzlich)", heater_rod_2: "Heizstab Stufe 2 (optional)", heater_rod_3: "Heizstab Stufe 3 (optional)", dhw_pump_speed: "Speicherpumpe Leistung / Drehzahl",
       title: "Titel (leer = kein Titel)", language: "Sprache", heating_type: "Wärmeverteilung",
       theme_background: "Hintergrund vom HA-Theme übernehmen (statt dunkel)", softener: "Strang „Enthärtung“ anzeigen",
       outdoor_temp: "Außentemperatur", indoor_temp: "Innentemperatur", indoor_setpoint: "Solltemperatur innen", compressor: "Verdichter läuft", defrost: "Abtauen / Enteisung aktiv",
       vl_temp: "Vorlauftemperatur Wärmepumpe", rl_temp: "Rücklauftemperatur Wärmepumpe", pump: "Umwälzpumpe läuft",
-      pump_speed: "Umwälzpumpe Leistung (%)", pressure: "Druck im Heizsystem", power: "Stromverbrauch Wärmepumpe",
+      pump_speed: "Umwälzpumpe Leistung (% oder Drehzahl)", pressure: "Druck im Heizsystem", power: "Stromverbrauch Wärmepumpe",
       heat_power: "Erzeugte Wärme (thermische Leistung)", cop: "COP", mode: "Aktueller Betriebsmodus", sg_ready: "SG-Ready Betriebszustand",
       dhw_temp: "Brauchwassertemperatur", dhw_setpoint: "Sollwert Brauchwasser", tank_top_temp: "Speicher obere Temperatur",
       tank_bottom_temp: "Speicher untere Temperatur", dhw_active: "Brauchwasserbereitung aktiv", dhw_boost: "Speicherüberhöhung (leistungsstark)",
-      heater_rod: "Heizstab im Speicher an", circulation: "Warmwasser-Zirkulation läuft", zone1_mixer: "Mischer Speicher (Stellung)", bypass_valve: "Mischer Bypass (Stellung)",
+      heater_rod: "Heizstab im Speicher an (Stufe 1)", circulation: "Warmwasser-Zirkulation läuft", zone1_mixer: "Mischer Speicher (Stellung)", bypass_valve: "Mischer Bypass (Stellung)",
       softener_flow: "Aktueller Durchfluss (l/h)", softener_daily: "Tagesverbrauch", softener_hardness: "Weichwasserhärte (Wunschwasserhärte)", softener_input_hardness: "Eingangshärte (Rohwasser)", softener_salt_range: "Salzreichweite", softener_status: "Status Enthärtung", softener_vacation: "Urlaubsmodus", softener_connected: "Verbunden (online)", leak_alarm: "Leckage erkannt", leak_valve: "Absperrventil Leckageschutz offen",
-      zname: "Name", zvl: "Vorlauftemperatur", zrl: "Rücklauftemperatur", zpump: "aktiv / Pumpe läuft", zspeed: "Pumpe Leistung (%)", zmixer: "Mischerstellung",
+      zname: "Name", zvl: "Vorlauftemperatur", zrl: "Rücklauftemperatur", zpump: "aktiv / Pumpe läuft", zspeed: "Pumpe Leistung (% oder Drehzahl)", zmixer: "Mischerstellung",
       background: "Darstellung", background_image: "Bild-URL", show_grid: "Positionier-Raster anzeigen (%)", overlay: "Positionen anpassen (YAML, in % des Bildes)",
     },
     help: {
+      heater_rod: "Bei mehreren Stufen: Stufe 1 – jede Stufe bekommt ein eigenes Segment im Heizstab, der Chip zeigt z. B. „Heizstab 2/3“", dhw_pump_speed: "Wird unter „Speicher“ angezeigt – statt oder zusätzlich zur Mischerstellung", pump_rpm: "Zweiter Wert unter der Leistung, z. B. Drehzahl in U/min", zone_count: "Jeder Heizkreis kann Heizkörper oder Fußbodenheizung sein",
       softener_status: "JUDO-Status: normal, regenerating, valve locked, leakage protection – wird an „Enthärtung“ angezeigt, Ventil gesperrt = Schild gelb, Leckageschutz aktiv = grün",
       softener_input_hardness: "Mit Weichwasserhärte zusammen als „21 → 6 °dH“ angezeigt",
       sg_ready: "Stufe 1–4 oder forced_off / free_running / recommended_on / forced_on wird als Wort angezeigt (Sperre, Normal, Empfehlung, Anlaufbefehl); Texte werden direkt übernommen",
@@ -46,7 +48,7 @@ const HP_I18N = {
       zone1_mixer: "Mischer im Innengerät für den Speicher – wird mit „Speicher“ beschriftet", bypass_valve: "Zweiter Mischer im Innengerät – wird mit „Bypass“ beschriftet",
       zpump: "Leer lassen: aktiv, wenn die Umwälzpumpe läuft und keine Brauchwasserbereitung aktiv ist",
       leak_alarm: "Ein = Leck erkannt (Symbol wird rot)", leak_valve: "Aus/zu = Wasser abgesperrt (Symbol wird gelb)",
-      background: "Altherma-Bild gibt es für Heizkörper und Fußbodenheizung; bei 2 Heizkreisen wird die gezeichnete Grafik verwendet.", background_image: "z. B. /local/bild.png, https://… oder media-source://… – oder unten hochladen bzw. aus den Medien wählen", overlay: "Nur Abweichungen eintragen, z. B. labels: { vl_temp: [19, 46] }",
+      background: "Altherma-Bild gibt es für Heizkörper und Fußbodenheizung; bei mehreren Heizkreisen wird die gezeichnete Grafik verwendet.", background_image: "z. B. /local/bild.png, https://… oder media-source://… – oder unten hochladen bzw. aus den Medien wählen", overlay: "Nur Abweichungen eintragen, z. B. labels: { vl_temp: [19, 46] }",
     },
   },
   en: {
@@ -62,22 +64,24 @@ const HP_I18N = {
     },
     ui: {upload: "Upload image", media: "Choose from media", search: "Search images …", loading: "Loading images …", no_images: "No images found in media.", no_match: "No matches.", uploading: "Uploading …", uploaded: "Uploaded ✓", upload_failed: "Upload failed – is the \"Image Upload\" integration (part of default_config) active?", selected: "Selected:", positions: "Positions in the image" },
     sec: { hp: "Heat pump (outdoor unit & primary circuit)", dhw: "Tank, indoor unit & hot water", soft: "Water softener & leak protection", energy: "Energy & status (bottom bar)", zone: "Heating circuit", img: "Background" },
-    opt: { radiator: "Radiators", floor: "Underfloor heating", both: "Radiators + underfloor heating (2 circuits)", auto: "Automatic (HA language)", bg_drawn: "Drawn graphic", bg_altherma: "Image: Daikin Altherma 4 (built-in)", bg_custom: "Custom image (upload, URL or media)" },
+    opt: { radiator: "Radiators", floor: "Underfloor heating", both: "Radiators + underfloor heating (2 circuits)", multi: "Several heating circuits (2–4, radiators or underfloor each)", auto: "Automatic (HA language)", bg_drawn: "Drawn graphic", bg_altherma: "Image: Daikin Altherma 4 (built-in)", bg_custom: "Custom image (upload, URL or media)" },
     lbl: {
+      zone_count: "Number of heating circuits", ztype: "type", zrpm: "pump speed (rpm, additional)", pump_rpm: "Circulation pump speed (rpm, additional)", heater_rod_2: "Tank heater stage 2 (optional)", heater_rod_3: "Tank heater stage 3 (optional)", dhw_pump_speed: "Tank pump power / speed",
       title: "Title (empty = no title)", language: "Language", heating_type: "Heat distribution",
       theme_background: "Use HA theme background (instead of dark)", softener: "Show water softener line",
       outdoor_temp: "Outdoor temperature", indoor_temp: "Indoor temperature", indoor_setpoint: "Indoor target temperature", compressor: "Compressor running", defrost: "Defrost active",
       vl_temp: "Heat pump flow temperature", rl_temp: "Heat pump return temperature", pump: "Circulation pump running",
-      pump_speed: "Circulation pump speed (%)", pressure: "System pressure", power: "Heat pump power consumption",
+      pump_speed: "Circulation pump power (% or rpm)", pressure: "System pressure", power: "Heat pump power consumption",
       heat_power: "Heat output (thermal power)", cop: "COP", mode: "Current operating mode", sg_ready: "SG-Ready operating state",
       dhw_temp: "Hot water temperature", dhw_setpoint: "Hot water setpoint", tank_top_temp: "Tank top temperature",
       tank_bottom_temp: "Tank bottom temperature", dhw_active: "Hot water heating active", dhw_boost: "Tank boost (powerful)",
-      heater_rod: "Tank heater on", circulation: "Hot water circulation running", zone1_mixer: "Tank mixing valve (position)", bypass_valve: "Bypass valve (position)",
+      heater_rod: "Tank heater on (stage 1)", circulation: "Hot water circulation running", zone1_mixer: "Tank mixing valve (position)", bypass_valve: "Bypass valve (position)",
       softener_flow: "Current flow (l/h)", softener_daily: "Daily consumption", softener_hardness: "Soft water hardness (target)", softener_input_hardness: "Input hardness (raw water)", softener_salt_range: "Salt range", softener_status: "Softener status", softener_vacation: "Vacation mode", softener_connected: "Connected (online)", leak_alarm: "Leak detected", leak_valve: "Leak protection valve open",
-      zname: "Name", zvl: "flow temperature", zrl: "return temperature", zpump: "active / pump running", zspeed: "pump speed (%)", zmixer: "mixing valve position",
+      zname: "Name", zvl: "flow temperature", zrl: "return temperature", zpump: "active / pump running", zspeed: "pump power (% or rpm)", zmixer: "mixing valve position",
       background: "Display", background_image: "Image URL", show_grid: "Show positioning grid (%)", overlay: "Adjust positions (YAML, in % of the image)",
     },
     help: {
+      heater_rod: "With several stages: stage 1 – each stage gets its own segment of the heater, the chip shows e.g. “Heater 2/3”", dhw_pump_speed: "Shown under “Tank” – instead of or in addition to the valve position", pump_rpm: "Second value below the power, e.g. speed in rpm", zone_count: "Each circuit can be radiators or underfloor heating",
       softener_status: "JUDO status: normal, regenerating, valve locked, leakage protection – shown next to “Water softener”, valve locked = yellow shield, protection on = green",
       softener_input_hardness: "Shown together with soft water hardness as “21 → 6 °dH”",
       sg_ready: "Level 1–4 or forced_off / free_running / recommended_on / forced_on is shown as a word (blocked, normal, recommended, forced on); text states are shown as-is",
@@ -86,7 +90,7 @@ const HP_I18N = {
       zone1_mixer: "Mixing valve in the indoor unit for the tank – labelled “Tank”", bypass_valve: "Second valve in the indoor unit – labelled “Bypass”",
       zpump: "Leave empty: active when the circulation pump runs and no hot water heating is active",
       leak_alarm: "On = leak detected (icon turns red)", leak_valve: "Off/closed = water shut off (icon turns yellow)",
-      background: "The Altherma image exists for radiators and underfloor heating; with 2 circuits the drawn graphic is used.", background_image: "e.g. /local/image.png, https://… or media-source://… – or upload / choose from media below", overlay: "Only enter changes, e.g. labels: { vl_temp: [19, 46] }",
+      background: "The Altherma image exists for radiators and underfloor heating; with several circuits the drawn graphic is used.", background_image: "e.g. /local/image.png, https://… or media-source://… – or upload / choose from media below", overlay: "Only enter changes, e.g. labels: { vl_temp: [19, 46] }",
     },
   },
   fr: {
@@ -102,22 +106,24 @@ const HP_I18N = {
     },
     ui: {upload: "Envoyer une image", media: "Choisir dans les médias", search: "Rechercher des images …", loading: "Chargement des images …", no_images: "Aucune image trouvée dans les médias.", no_match: "Aucun résultat.", uploading: "Envoi …", uploaded: "Envoyée ✓", upload_failed: "Échec de l'envoi – l'intégration « Image Upload » (default_config) est-elle active ?", selected: "Sélectionnée :", positions: "Positions dans l'image" },
     sec: { hp: "Pompe à chaleur (unité extérieure & circuit primaire)", dhw: "Ballon, unité intérieure & eau chaude", soft: "Adoucisseur & protection fuite", energy: "Énergie & état (barre inférieure)", zone: "Circuit de chauffage", img: "Arrière-plan" },
-    opt: { radiator: "Radiateurs", floor: "Plancher chauffant", both: "Radiateurs + plancher chauffant (2 circuits)", auto: "Automatique (langue HA)", bg_drawn: "Graphique dessiné", bg_altherma: "Image : Daikin Altherma 4 (intégrée)", bg_custom: "Image personnelle (envoi, URL ou médias)" },
+    opt: { radiator: "Radiateurs", floor: "Plancher chauffant", both: "Radiateurs + plancher chauffant (2 circuits)", multi: "Plusieurs circuits (2–4, radiateurs ou plancher chacun)", auto: "Automatique (langue HA)", bg_drawn: "Graphique dessiné", bg_altherma: "Image : Daikin Altherma 4 (intégrée)", bg_custom: "Image personnelle (envoi, URL ou médias)" },
     lbl: {
+      zone_count: "Nombre de circuits", ztype: "type", zrpm: "vitesse circulateur (tr/min, en plus)", pump_rpm: "Vitesse du circulateur (tr/min, en plus)", heater_rod_2: "Résistance étage 2 (optionnel)", heater_rod_3: "Résistance étage 3 (optionnel)", dhw_pump_speed: "Pompe du ballon puissance / vitesse",
       title: "Titre (vide = aucun)", language: "Langue", heating_type: "Émetteurs de chaleur",
       theme_background: "Utiliser le fond du thème HA (au lieu de sombre)", softener: "Afficher la ligne adoucisseur",
       outdoor_temp: "Température extérieure", indoor_temp: "Température intérieure", indoor_setpoint: "Consigne température intérieure", compressor: "Compresseur en marche", defrost: "Dégivrage actif",
       vl_temp: "Température départ PAC", rl_temp: "Température retour PAC", pump: "Circulateur en marche",
-      pump_speed: "Vitesse du circulateur (%)", pressure: "Pression de l'installation", power: "Consommation électrique PAC",
+      pump_speed: "Puissance du circulateur (% ou tr/min)", pressure: "Pression de l'installation", power: "Consommation électrique PAC",
       heat_power: "Chaleur produite (puissance thermique)", cop: "COP", mode: "Mode de fonctionnement", sg_ready: "État SG-Ready",
       dhw_temp: "Température eau chaude", dhw_setpoint: "Consigne eau chaude", tank_top_temp: "Température haut du ballon",
       tank_bottom_temp: "Température bas du ballon", dhw_active: "Production d'eau chaude active", dhw_boost: "Surchauffe du ballon (puissant)",
-      heater_rod: "Résistance du ballon active", circulation: "Bouclage eau chaude en marche", zone1_mixer: "Vanne mélangeuse ballon (position)", bypass_valve: "Vanne bypass (position)",
+      heater_rod: "Résistance du ballon active (étage 1)", circulation: "Bouclage eau chaude en marche", zone1_mixer: "Vanne mélangeuse ballon (position)", bypass_valve: "Vanne bypass (position)",
       softener_flow: "Débit actuel (l/h)", softener_daily: "Consommation du jour", softener_hardness: "Dureté eau adoucie (consigne)", softener_input_hardness: "Dureté d'entrée (eau brute)", softener_salt_range: "Autonomie en sel", softener_status: "État adoucisseur", softener_vacation: "Mode vacances", softener_connected: "Connecté (en ligne)", leak_alarm: "Fuite détectée", leak_valve: "Vanne de protection fuite ouverte",
-      zname: "Nom", zvl: "température départ", zrl: "température retour", zpump: "actif / circulateur en marche", zspeed: "vitesse circulateur (%)", zmixer: "position vanne mélangeuse",
+      zname: "Nom", zvl: "température départ", zrl: "température retour", zpump: "actif / circulateur en marche", zspeed: "puissance circulateur (% ou tr/min)", zmixer: "position vanne mélangeuse",
       background: "Affichage", background_image: "URL de l'image", show_grid: "Afficher la grille de positionnement (%)", overlay: "Ajuster les positions (YAML, en % de l'image)",
     },
     help: {
+      heater_rod: "Avec plusieurs étages : étage 1 – chaque étage a son propre segment, la puce affiche p. ex. « Résistance 2/3 »", dhw_pump_speed: "Affiché sous « Ballon » – à la place ou en plus de la position de la vanne", pump_rpm: "Deuxième valeur sous la puissance, p. ex. vitesse en tr/min", zone_count: "Chaque circuit peut être radiateurs ou plancher chauffant",
       softener_status: "État JUDO : normal, regenerating, valve locked, leakage protection – affiché à côté de « Adoucisseur », vanne bloquée = bouclier jaune, protection active = vert",
       softener_input_hardness: "Affiché avec la dureté adoucie sous la forme « 21 → 6 °dH »",
       sg_ready: "Niveau 1–4 ou forced_off / free_running / recommended_on / forced_on affiché en toutes lettres (blocage, normal, recommandé, forcé) ; les textes sont repris tels quels",
@@ -142,22 +148,24 @@ const HP_I18N = {
     },
     ui: {upload: "Afbeelding uploaden", media: "Kiezen uit media", search: "Afbeeldingen zoeken …", loading: "Afbeeldingen laden …", no_images: "Geen afbeeldingen gevonden in media.", no_match: "Geen resultaten.", uploading: "Uploaden …", uploaded: "Geüpload ✓", upload_failed: "Upload mislukt – is de integratie \"Image Upload\" (default_config) actief?", selected: "Gekozen:", positions: "Posities in de afbeelding" },
     sec: { hp: "Warmtepomp (buitenunit & primair circuit)", dhw: "Boiler, binnenunit & warm water", soft: "Waterontharder & lekbeveiliging", energy: "Energie & status (onderbalk)", zone: "Verwarmingscircuit", img: "Achtergrond" },
-    opt: { radiator: "Radiatoren", floor: "Vloerverwarming", both: "Radiatoren + vloerverwarming (2 circuits)", auto: "Automatisch (HA-taal)", bg_drawn: "Getekende afbeelding", bg_altherma: "Afbeelding: Daikin Altherma 4 (ingebouwd)", bg_custom: "Eigen afbeelding (upload, URL of media)" },
+    opt: { radiator: "Radiatoren", floor: "Vloerverwarming", both: "Radiatoren + vloerverwarming (2 circuits)", multi: "Meerdere verwarmingskringen (2–4, elk radiatoren of vloerverwarming)", auto: "Automatisch (HA-taal)", bg_drawn: "Getekende afbeelding", bg_altherma: "Afbeelding: Daikin Altherma 4 (ingebouwd)", bg_custom: "Eigen afbeelding (upload, URL of media)" },
     lbl: {
+      zone_count: "Aantal verwarmingskringen", ztype: "soort", zrpm: "pomptoerental (extra)", pump_rpm: "Circulatiepomp toerental (extra)", heater_rod_2: "Element trap 2 (optioneel)", heater_rod_3: "Element trap 3 (optioneel)", dhw_pump_speed: "Boilerpomp vermogen / toerental",
       title: "Titel (leeg = geen titel)", language: "Taal", heating_type: "Warmteafgifte",
       theme_background: "Achtergrond van HA-thema gebruiken (i.p.v. donker)", softener: "Lijn waterontharder tonen",
       outdoor_temp: "Buitentemperatuur", indoor_temp: "Binnentemperatuur", indoor_setpoint: "Gewenste binnentemperatuur", compressor: "Compressor draait", defrost: "Ontdooien actief",
       vl_temp: "Aanvoertemperatuur warmtepomp", rl_temp: "Retourtemperatuur warmtepomp", pump: "Circulatiepomp draait",
-      pump_speed: "Circulatiepomp vermogen (%)", pressure: "Systeemdruk", power: "Stroomverbruik warmtepomp",
+      pump_speed: "Circulatiepomp vermogen (% of toerental)", pressure: "Systeemdruk", power: "Stroomverbruik warmtepomp",
       heat_power: "Geproduceerde warmte (thermisch vermogen)", cop: "COP", mode: "Huidige bedrijfsmodus", sg_ready: "SG-Ready bedrijfstoestand",
       dhw_temp: "Tapwatertemperatuur", dhw_setpoint: "Doeltemperatuur tapwater", tank_top_temp: "Boiler temperatuur boven",
       tank_bottom_temp: "Boiler temperatuur onder", dhw_active: "Tapwaterbereiding actief", dhw_boost: "Boiler boost (krachtig)",
-      heater_rod: "Verwarmingselement aan", circulation: "Tapwatercirculatie draait", zone1_mixer: "Mengklep boiler (stand)", bypass_valve: "Bypassklep (stand)",
+      heater_rod: "Verwarmingselement aan (trap 1)", circulation: "Tapwatercirculatie draait", zone1_mixer: "Mengklep boiler (stand)", bypass_valve: "Bypassklep (stand)",
       softener_flow: "Actuele doorstroming (l/h)", softener_daily: "Dagverbruik", softener_hardness: "Zachtwaterhardheid (doel)", softener_input_hardness: "Ingangshardheid (ruw water)", softener_salt_range: "Zoutvoorraad (dagen)", softener_status: "Status ontharder", softener_vacation: "Vakantiemodus", softener_connected: "Verbonden (online)", leak_alarm: "Lek gedetecteerd", leak_valve: "Afsluiter lekbeveiliging open",
-      zname: "Naam", zvl: "aanvoertemperatuur", zrl: "retourtemperatuur", zpump: "actief / pomp draait", zspeed: "pompvermogen (%)", zmixer: "mengklepstand",
+      zname: "Naam", zvl: "aanvoertemperatuur", zrl: "retourtemperatuur", zpump: "actief / pomp draait", zspeed: "pompvermogen (% of toerental)", zmixer: "mengklepstand",
       background: "Weergave", background_image: "Afbeeldings-URL", show_grid: "Positioneerraster tonen (%)", overlay: "Posities aanpassen (YAML, in % van de afbeelding)",
     },
     help: {
+      heater_rod: "Bij meerdere trappen: trap 1 – elke trap krijgt een eigen segment, de chip toont bv. „Element 2/3”", dhw_pump_speed: "Wordt onder „Boiler” getoond – in plaats van of naast de klepstand", pump_rpm: "Tweede waarde onder het vermogen, bv. toerental", zone_count: "Elke kring kan radiatoren of vloerverwarming zijn",
       softener_status: "JUDO-status: normal, regenerating, valve locked, leakage protection – getoond bij „Waterontharder“, klep geblokkeerd = schild geel, beveiliging actief = groen",
       softener_input_hardness: "Samen met de zachtwaterhardheid getoond als „21 → 6 °dH“",
       sg_ready: "Niveau 1–4 of forced_off / free_running / recommended_on / forced_on wordt als woord getoond (blokkering, normaal, aanbevolen, geforceerd); teksten worden direct overgenomen",
@@ -182,22 +190,24 @@ const HP_I18N = {
     },
     ui: {upload: "Carica immagine", media: "Scegli dai media", search: "Cerca immagini …", loading: "Caricamento immagini …", no_images: "Nessuna immagine trovata nei media.", no_match: "Nessun risultato.", uploading: "Caricamento …", uploaded: "Caricata ✓", upload_failed: "Caricamento non riuscito – l'integrazione \"Image Upload\" (default_config) è attiva?", selected: "Selezionata:", positions: "Posizioni nell'immagine" },
     sec: { hp: "Pompa di calore (unità esterna & circuito primario)", dhw: "Accumulo, unità interna & acqua calda", soft: "Addolcitore & protezione perdite", energy: "Energia & stato (barra inferiore)", zone: "Circuito di riscaldamento", img: "Sfondo" },
-    opt: { radiator: "Radiatori", floor: "Riscaldamento a pavimento", both: "Radiatori + pavimento (2 circuiti)", auto: "Automatica (lingua HA)", bg_drawn: "Grafica disegnata", bg_altherma: "Immagine: Daikin Altherma 4 (integrata)", bg_custom: "Immagine propria (caricamento, URL o media)" },
+    opt: { radiator: "Radiatori", floor: "Riscaldamento a pavimento", both: "Radiatori + pavimento (2 circuiti)", multi: "Più circuiti (2–4, ciascuno radiatori o pavimento)", auto: "Automatica (lingua HA)", bg_drawn: "Grafica disegnata", bg_altherma: "Immagine: Daikin Altherma 4 (integrata)", bg_custom: "Immagine propria (caricamento, URL o media)" },
     lbl: {
+      zone_count: "Numero di circuiti", ztype: "tipo", zrpm: "giri pompa (aggiuntivo)", pump_rpm: "Giri circolatore (aggiuntivo)", heater_rod_2: "Resistenza stadio 2 (opzionale)", heater_rod_3: "Resistenza stadio 3 (opzionale)", dhw_pump_speed: "Pompa accumulo potenza / giri",
       title: "Titolo (vuoto = nessuno)", language: "Lingua", heating_type: "Distribuzione del calore",
       theme_background: "Usa lo sfondo del tema HA (invece di scuro)", softener: "Mostra linea addolcitore",
       outdoor_temp: "Temperatura esterna", indoor_temp: "Temperatura interna", indoor_setpoint: "Temperatura interna impostata", compressor: "Compressore in funzione", defrost: "Sbrinamento attivo",
       vl_temp: "Temperatura mandata PdC", rl_temp: "Temperatura ritorno PdC", pump: "Circolatore in funzione",
-      pump_speed: "Velocità circolatore (%)", pressure: "Pressione impianto", power: "Consumo elettrico PdC",
+      pump_speed: "Potenza circolatore (% o giri)", pressure: "Pressione impianto", power: "Consumo elettrico PdC",
       heat_power: "Calore prodotto (potenza termica)", cop: "COP", mode: "Modalità di funzionamento", sg_ready: "Stato SG-Ready",
       dhw_temp: "Temperatura acqua calda", dhw_setpoint: "Setpoint acqua calda", tank_top_temp: "Temperatura alta accumulo",
       tank_bottom_temp: "Temperatura bassa accumulo", dhw_active: "Produzione acqua calda attiva", dhw_boost: "Sovratemperatura accumulo (potente)",
-      heater_rod: "Resistenza accumulo accesa", circulation: "Ricircolo acqua calda attivo", zone1_mixer: "Miscelatrice accumulo (posizione)", bypass_valve: "Valvola bypass (posizione)",
+      heater_rod: "Resistenza accumulo accesa (stadio 1)", circulation: "Ricircolo acqua calda attivo", zone1_mixer: "Miscelatrice accumulo (posizione)", bypass_valve: "Valvola bypass (posizione)",
       softener_flow: "Portata attuale (l/h)", softener_daily: "Consumo giornaliero", softener_hardness: "Durezza acqua addolcita (target)", softener_input_hardness: "Durezza in ingresso (acqua grezza)", softener_salt_range: "Autonomia sale", softener_status: "Stato addolcitore", softener_vacation: "Modalità vacanza", softener_connected: "Connesso (online)", leak_alarm: "Perdita rilevata", leak_valve: "Valvola antiallagamento aperta",
-      zname: "Nome", zvl: "temperatura mandata", zrl: "temperatura ritorno", zpump: "attivo / pompa in funzione", zspeed: "velocità pompa (%)", zmixer: "posizione miscelatrice",
+      zname: "Nome", zvl: "temperatura mandata", zrl: "temperatura ritorno", zpump: "attivo / pompa in funzione", zspeed: "potenza pompa (% o giri)", zmixer: "posizione miscelatrice",
       background: "Visualizzazione", background_image: "URL immagine", show_grid: "Mostra griglia di posizionamento (%)", overlay: "Regola posizioni (YAML, in % dell'immagine)",
     },
     help: {
+      heater_rod: "Con più stadi: stadio 1 – ogni stadio ha un proprio segmento, il chip mostra p. es. «Resistenza 2/3»", dhw_pump_speed: "Mostrato sotto «Accumulo» – al posto o in aggiunta alla posizione della valvola", pump_rpm: "Secondo valore sotto la potenza, p. es. giri/min", zone_count: "Ogni circuito può essere a radiatori o a pavimento",
       softener_status: "Stato JUDO: normal, regenerating, valve locked, leakage protection – mostrato accanto ad «Addolcitore», valvola bloccata = scudo giallo, protezione attiva = verde",
       softener_input_hardness: "Mostrata con la durezza addolcita come «21 → 6 °dH»",
       sg_ready: "Livello 1–4 o forced_off / free_running / recommended_on / forced_on mostrato come parola (blocco, normale, consigliato, forzato); i testi vengono mostrati così come sono",
@@ -225,7 +235,7 @@ const HP_IMG_DEFAULT = {
     pressure: [45.5, 23.4],
     dhw_temp: [74, 20.2], dhw_setpoint: [79.8, 20.2, "start"], vl_temp: [23.6, 46.6], rl_temp: [38.1, 47.1],
     pump_speed: [35.3, 41, "start"], tank_top_temp: [49, 60], tank_bottom_temp: [49, 80],
-    zone1_pump_speed: [75.5, 66.6], zone1_vl_temp: [85.5, 60], zone1_rl_temp: [85.5, 79.5],
+    zone1_pump_speed: [75.5, 66.6], zone1_pump_rpm: [75.5, 76], pump_rpm: [35.3, 44.4, "start"], zone1_vl_temp: [85.5, 60], zone1_rl_temp: [85.5, 79.5],
     softener: [99, 39.4, "end"], softener2: [99, 50.4, "end"], leak: [83.4, 42.45],
   },
   captions: {
@@ -264,13 +274,32 @@ const HP_IMG_DEFAULT_FLOOR = {
   emitters: { z1: [80, 52, 18, 38] },
 };
 
-/* Mischer-Symbol mit Beschriftung und Stellung; cls = Zusatzklasse für Text (Bild-Modus) */
-const hpMixer = (key, name, cx, cy, sc, ek, txt = "", flt = "") => `
-  <g class="mixgrp"${ek(key)}>
+/* Mischer-Symbol mit Beschriftung und Stellung; cls = Zusatzklasse für Text (Bild-Modus).
+   Speicher: statt/zusätzlich zur Mischerstellung die Speicherpumpe (dhw_pump_speed) */
+const hpMixer = (key, name, cx, cy, sc, ek, txt = "", flt = "", has = null, pumpVal = true, push = false) => {
+  const tank = key === "zone1_mixer" && has;
+  const mix = !tank || has("zone1_mixer"), pump = tank && has("dhw_pump_speed");
+  const r = 10 * sc;
+  const sym = mix
+    ? `<path class="mixer" transform="translate(${cx} ${cy}) scale(${sc})" d="M-11 -7 L11 7 L11 -7 L-11 7 Z M0 0 L-7 13 L7 13 Z"/>`
+    : `<g class="pump" data-on="dhwpump"><circle class="pump-body" cx="${cx}" cy="${cy + 3 * sc}" r="${r}"/>
+        <g class="impeller" style="transform-origin:${cx}px ${cy + 3 * sc}px;animation-duration:1s">${[0, 90, 180, 270].map((a) => `<path d="M${cx} ${cy + 3 * sc} q ${r * 0.55} ${-r * 0.12} ${r * 0.68} ${-r * 0.68}" transform="rotate(${a} ${cx} ${cy + 3 * sc})"/>`).join("")}</g></g>`;
+  const vals = [mix ? key : null, pump && pumpVal ? "dhw_pump_speed" : null].filter(Boolean);
+  return `
+  <g class="mixgrp"${ek(mix ? key : "dhw_pump_speed")}>
     <text class="mixname${txt}" ${flt} x="${cx}" y="${cy - 13 * sc}" text-anchor="middle">${name}</text>
-    <path class="mixer" transform="translate(${cx} ${cy}) scale(${sc})" d="M-11 -7 L11 7 L11 -7 L-11 7 Z M0 0 L-7 13 L7 13 Z"/>
-    <text class="mixval${txt}" ${flt} x="${cx}" y="${cy + 31 * sc}" text-anchor="middle"><tspan data-val="${key}">–</tspan></text>
+    ${sym}
+    ${vals.map((k, n) => `<text class="mixval${txt}${n || (push && tank) ? " mix2" : ""}" ${flt} x="${cx}" y="${cy + (31 + (n || (push && tank) ? 16 : 0)) * sc}" text-anchor="middle"${ek(k)}><tspan data-val="${k}">–</tspan></text>`).join("")}
   </g>`;
+};
+/* Status-Chip; beim Heizstab mit Stufenanzeige (z. B. 2/3) */
+const hpChip = (k, col, x, y, w, T, ek, rodKeys) => {
+  const rod = k === "heater_rod";
+  return `<g class="chip" data-on="${rod ? "heater_any" : k}"${ek(rod ? rodKeys[0] : k)} style="--chip-c:${col}">
+    <rect x="${x}" y="${y}" width="${w}" height="34" rx="17"/>
+    <circle cx="${x + 19}" cy="${y + 17}" r="5.5"/>
+    <text x="${x + 33}" y="${y + 23}">${T[k]}${rod && rodKeys.length > 1 ? `<tspan class="rodstage"></tspan>` : ""}</text></g>`;
+};
 
 /* Enthärtung: Schild (Leckageschutz) und zwei Wertezeilen */
 const hpShield = (sx, sy, key, ek) => `
@@ -290,8 +319,17 @@ const hpSoftRows = (has, ek, T, sepCls) => {
   const row2 = [hard, v("softener_salt_range", T.salt)].filter(Boolean).join(sep);
   return [row1, row2];
 };
+/* Heizkreise: Anzahl und Art je Kreis */
+const hpZoneCount = (c) => c.heating_type === "multi" ? Math.min(4, Math.max(2, parseInt(c.zone_count, 10) || 3)) : c.heating_type === "both" ? 2 : 1;
+const hpZoneKind = (c, i) => {
+  if (c.heating_type === "multi") return ["radiator", "floor"].includes(c[`zone${i}_type`]) ? c[`zone${i}_type`] : (i % 2 ? "radiator" : "floor");
+  if (c.heating_type === "both") return i === 1 ? "radiator" : "floor";
+  return c.heating_type === "floor" ? "floor" : "radiator";
+};
+/* Heizstab-Stufen: heater_rod (Stufe 1), heater_rod_2, heater_rod_3 */
+const HP_ROD_KEYS = ["heater_rod", "heater_rod_2", "heater_rod_3"];
 const HP_SOFT_STATUS = { regenerating: "regen", regeneration: "regen", "valve locked": "locked", "valve closed": "locked", "leakage protection": "leak", vacation: "vacation" };
-const HP_NON_ENTITY_KEYS = ["type", "title", "heating_type", "zone1_name", "zone2_name", "theme_background", "language", "softener", "background", "background_image", "background_aspect", "overlay", "show_grid"];
+const HP_NON_ENTITY_KEYS = ["type", "title", "heating_type", "zone_count", "zone1_name", "zone2_name", "zone3_name", "zone4_name", "zone1_type", "zone2_type", "zone3_type", "zone4_type", "theme_background", "language", "softener", "background", "background_image", "background_aspect", "overlay", "show_grid"];
 const HP_ON_STATES = ["on", "true", "running", "heating", "an", "ein", "aktiv", "active", "open", "yes", "1"];
 
 const HP_STYLE = `
@@ -396,6 +434,11 @@ const HP_STYLE = `
   .rod-tint { fill: #fb923c; opacity: 0; transition: opacity .4s; }
   .rod-glow { fill: #f97316; opacity: 0; }
   .heater.on .rod-tint { opacity: .85; }
+  .rod-hit { fill: transparent; }
+  .s.rpm { font-size: 13px; fill: var(--hp-text2); }
+  .dispval { font-size: 14px; font-weight: 600; fill: #4fd1e8; }
+  .mixval.mix2 { font-size: 12px; fill: var(--hp-text2); }
+  .mixval.ov.mix2 { font-size: 14px; fill: #d5dae0; }
   .heater.on .rod-glow { animation: hp-pulse 1.2s ease-in-out infinite; }
   .mixname { font-size: 10.5px; fill: var(--hp-text2); }
   .mixval { font-size: 14px; fill: var(--hp-text); }
@@ -482,6 +525,7 @@ const HP_STYLE = `
   ha-card.themed .ovt .ovl, ha-card.themed .ovt.ovl, ha-card.themed .ovcap.small, ha-card.themed .tag .tp { fill: var(--hp-text2); }
   ha-card.themed .house.img { stroke: var(--hp-text2); fill: none; }
   .ovt.small { font-size: 19px; }
+  .ovt.rpm { font-size: 16px; font-weight: 500; }
   .ovt.title { font-size: 40px; font-weight: 500; }
   .ovt .ovl { font-size: 17px; font-weight: 400; fill: #d5dae0; }
   .ovf { opacity: 0; transition: opacity .5s; pointer-events: none; }
@@ -564,7 +608,8 @@ class HeatpumpFlowCard extends HTMLElement {
     const has = (k) => !!c[k];
     const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
     const ek = (k) => (k && has(k) ? ` data-entity-key="${k}"` : "");
-    const type = ["radiator", "floor", "both"].includes(c.heating_type) ? c.heating_type : "radiator";
+    const type = ["radiator", "floor", "both", "multi"].includes(c.heating_type) ? c.heating_type : "radiator";
+    const many = type === "both" || type === "multi";
     const blur = `filter="url(#${u}-blur)"`, soft = `filter="url(#${u}-soft)"`;
 
     /* Rohr: Ummantelung (saubere Kreuzungen), Glühen, Kontur, Rohr, Glanzlicht, optional Fluss */
@@ -599,6 +644,11 @@ class HeatpumpFlowCard extends HTMLElement {
     /* kleiner Wert; mit flag nur sichtbar, solange die zugehörige Pumpe läuft */
     const small = (key, x, y, anchor = "middle", flag) =>
       has(key) ? `<text class="s${flag ? " spd" : ""}"${flag ? ` data-on="${flag}"` : ""} x="${x}" y="${y}" text-anchor="${anchor}"${ek(key)}><tspan data-val="${key}">–</tspan></text>` : "";
+    /* Pumpenwerte: Leistung (base_speed) und optional Drehzahl (base_rpm) in zweiter Zeile */
+    const spd = (base, x, y, anchor, flag) => {
+      const a = has(base + "_speed") ? base + "_speed" : null, b = has(base + "_rpm") ? base + "_rpm" : null;
+      return (a ? small(a, x, y, anchor, flag) : "") + (b ? small(b, x, a ? y + 17 : y, anchor, flag).replace('class="s', 'class="s rpm') : "");
+    };
     const tag = (key, x, y, kind) =>
       has(key) ? `<g class="tag ${kind}"${ek(key)}><rect x="${x}" y="${y - 12}" width="74" height="24" rx="12"/>
         <text x="${x + 37}" y="${y + 6}" text-anchor="middle" data-val="${key}">–</text></g>` : "";
@@ -643,18 +693,51 @@ class HeatpumpFlowCard extends HTMLElement {
         <g class="softgrp">
           <text class="l" x="985" y="253" text-anchor="end">${T.softener}</text>
           ${lk ? hpShield(860, 264, lk, ek) : ""}
-          ${type === "both" ? `<circle class="softdot" cx="878" cy="250" r="6"${ek(has("softener_status") ? "softener_status" : null)}><title class="softtitle"></title></circle>` : ""}
+          ${many ? `<circle class="softdot" cx="878" cy="250" r="6"${ek(has("softener_status") ? "softener_status" : null)}><title class="softtitle"></title></circle>` : ""}
           ${r1 ? `<text class="s soft-row" x="988" y="294" text-anchor="end">${r1}</text>` : ""}
           ${r2 ? `<text class="s soft-row" x="988" y="316" text-anchor="end">${r2}</text>` : ""}
-          ${type === "both" ? "" : `<text class="s softstat" x="988" y="${r2 ? 338 : 316}" text-anchor="end"${ek(has("softener_status") ? "softener_status" : has("softener_vacation") ? "softener_vacation" : null)}></text>`}
+          ${many ? "" : `<text class="s softstat" x="988" y="${r2 ? 338 : 316}" text-anchor="end"${ek(has("softener_status") ? "softener_status" : has("softener_vacation") ? "softener_vacation" : null)}></text>`}
         </g>`;
     }
 
     /* Heizkreise */
     const VX = 780, RX = 744, EX = 800, EW = 160;
     let zones, pumps = "";
-    const zkey = (i) => has(`zone${i}_pump`) ? `zone${i}_pump` : has(`zone${i}_pump_speed`) ? `zone${i}_pump_speed` : null;
-    if (type === "both") {
+    const zkey = (i) => has(`zone${i}_pump`) ? `zone${i}_pump` : has(`zone${i}_pump_speed`) ? `zone${i}_pump_speed` : has(`zone${i}_pump_rpm`) ? `zone${i}_pump_rpm` : null;
+    if (type === "multi") {
+      /* 2–4 Heizkreise untereinander, je Heizkörper oder FBH */
+      const S = 128, B0 = 340;
+      zones = [];
+      for (let i = 1; i <= hpZoneCount(c); i++) {
+        const b = B0 + (i - 1) * S;
+        zones.push(hpZoneKind(c, i) === "floor"
+          ? { i, kind: "floor", y0: b, h: 56, vin: b + 16, rout: b + 44, loopEnd: b + 84, ny: b + 108, compact: true }
+          : { i, kind: "radiator", y0: b, h: 64, vin: b + 14, rout: b + 52, ny: b + 90, compact: true });
+      }
+      const z0 = zones[0], zl = zones[zones.length - 1];
+      const pipeNC = (d, cls) => `<path class="p-glow ${cls}" d="${d}" ${blur}/><path class="p-ol ${cls}" d="${d}"/><path class="pipe ${cls}" d="${d}"/><path class="p-hl" d="${d}" transform="translate(-1 -1)"/>`;
+      /* Vorlauf: Steigleitung bis zum letzten Kreis, Abzweige ohne Ummantelung */
+      back += pipe(`M586 ${PY} V242 H${VX} V${zl.vin} H${EX}`, "hot");
+      zones.slice(0, -1).forEach((z) => { back += pipeNC(`M${VX} ${z.vin} H${EX}`, "hot"); });
+      /* Rücklauf: Sammelleitung, Abzweige kreuzen den Vorlauf mit kurzer Ummantelung */
+      back += pipe(`M${EX} ${zl.rout} H${RX} V278 H610 V${PY}`, "cold");
+      zones.slice(0, -1).forEach((z) => { back += `<path class="casing" d="M${VX + 9} ${z.rout} H${VX - 9}"/>` + pipeNC(`M${EX} ${z.rout} H${RX}`, "cold"); });
+      /* Fluss: gemeinsamer Teil (zany), danach je Kreis */
+      back += flowOnly(`M586 ${PY} V242 H${VX} V${z0.vin}`, "zany") + flowOnly(`M${RX} ${z0.rout} V278 H610 V${PY}`, "zany");
+      zones.forEach((z) => {
+        back += flowOnly(`M${VX} ${z0.vin} V${z.vin} H${EX}`, `z${z.i}`) + flowOnly(`M${EX} ${z.rout} H${RX} V${z0.rout}`, `z${z.i}`);
+      });
+      zones.forEach((z, n) => {
+        const prev = n ? zones[n - 1].rout : 278, py = Math.round((prev + z.rout) / 2) - (n ? 4 : 0);
+        if (zkey(z.i)) pumps += pumpG(RX, py, 14, `z${z.i}`, zkey(z.i)) + spd(`zone${z.i}_pump`, RX - 24, py + 6, "end", `z${z.i}`);
+        if (n && has(`zone${z.i}_mixer`)) {
+          const my = z.vin - 30;
+          pumps += `<g${ek(`zone${z.i}_mixer`)}>
+            <path class="mixer" d="M${VX - 8} ${my - 11} L${VX + 8} ${my + 11} L${VX - 8} ${my + 11} L${VX + 8} ${my - 11} Z M${VX} ${my} L${VX + 14} ${my - 8} L${VX + 14} ${my + 8} Z"/></g>`;
+          pumps += small(`zone${z.i}_mixer`, RX - 24, py + (has(`zone${z.i}_pump_speed`) && has(`zone${z.i}_pump_rpm`) ? 44 : 25), "end");
+        }
+      });
+    } else if (type === "both") {
       zones = [
         { i: 1, kind: "radiator", y0: 338, h: 82, vin: 352, rout: 406 },
         { i: 2, kind: "floor", y0: 486, h: 76, vin: 504, rout: 544, loopEnd: 630 },
@@ -665,8 +748,8 @@ class HeatpumpFlowCard extends HTMLElement {
       back += pipe(`M586 ${PY} V242 H${VX} V352`, "hot", "zany");
       back += pipe(`M${VX} 352 H${EX}`, "hot", "z1");
       back += pipe(`M${VX} 352 V504 H${EX}`, "hot", "z2");
-      if (zkey(1)) pumps += pumpG(RX, 350, 15, "z1", zkey(1)) + small("zone1_pump_speed", RX - 26, 356, "end", "z1");
-      if (zkey(2)) pumps += pumpG(RX, 460, 15, "z2", zkey(2)) + small("zone2_pump_speed", RX - 26, 466, "end", "z2");
+      if (zkey(1)) pumps += pumpG(RX, 350, 15, "z1", zkey(1)) + spd("zone1_pump", RX - 26, 356, "end", "z1");
+      if (zkey(2)) pumps += pumpG(RX, 460, 15, "z2", zkey(2)) + spd("zone2_pump", RX - 26, 466, "end", "z2");
       if (has("zone2_mixer")) {
         pumps += `<g${ek("zone2_mixer")}>
           <path class="mixer" d="M${VX - 9} 466 L${VX + 9} 490 L${VX - 9} 490 L${VX + 9} 466 Z M${VX} 478 L${VX - 15} 469 L${VX - 15} 487 Z"/></g>`;
@@ -680,7 +763,7 @@ class HeatpumpFlowCard extends HTMLElement {
       back += pipe(`M${EX} ${z.rout} H${RX} V278 H610 V${PY}`, "cold", "z1");
       back += pipe(`M586 ${PY} V242 H${VX} V${z.vin} H${EX}`, "hot", "z1");
       const py = Math.round((278 + z.rout) / 2) + 10;
-      if (zkey(1)) pumps += pumpG(RX, py, 16, "z1", zkey(1)) + small("zone1_pump_speed", RX - 28, py + 6, "end", "z1");
+      if (zkey(1)) pumps += pumpG(RX, py, 16, "z1", zkey(1)) + spd("zone1_pump", RX - 28, py + 6, "end", "z1");
     }
     front += arrow(AX2, 242, "r", "hot") + arrow(AX2, 278, "l", "cold");
     front += arrow(VX, 300, "d", "hot") + arrow(RX, 300, "u", "cold");
@@ -702,7 +785,7 @@ class HeatpumpFlowCard extends HTMLElement {
           <rect class="r-bar" x="${EX + 1}" y="${z.y0 + 1}" width="${EW - 2}" height="9" rx="4.5"/>
           <rect class="r-bar" x="${EX + 1}" y="${z.y0 + z.h - 10}" width="${EW - 2}" height="9" rx="4.5"/>
           <rect class="glow" x="${EX}" y="${z.y0}" width="${EW}" height="${z.h}" rx="6"/>
-          ${waves(EX, EW, z.y0 - 14)}`;
+          ${z.compact ? [0.1, 0.9].map((f, n) => `<path class="wave" style="animation-delay:${n * 0.6}s" d="M${EX + EW * f} ${z.y0 - 12} q 5 -4 0 -8 q -5 -4 0 -8"/>`).join("") : waves(EX, EW, z.y0 - 14)}`;
       } else {
         let caps = "", heads = "", loops = "", flows = "";
         const yb = z.y0 + z.h;
@@ -730,13 +813,13 @@ class HeatpumpFlowCard extends HTMLElement {
           <rect class="glow" x="${EX}" y="${z.y0}" width="${EW}" height="${z.h}" rx="4"/>`;
       }
       const name = esc(c[p + "name"] || (z.kind === "radiator" ? T.radiator : T.floor));
-      const compact = type === "both" && z.i === 1;
-      const ny = compact ? 448 : 662;
+      const compact = z.compact || (type === "both" && z.i === 1);
+      const ny = z.ny || (compact ? 448 : 662);
       zoneSvg += `
         <g class="emitter" data-on="${k}"${ek(zkey(z.i))}>${em}</g>
         ${tag(p + "vl_temp", EX + 4, z.vin, "h")}
         ${tag(p + "rl_temp", EX + 4, z.rout, "c")}
-        <text class="name" x="${EX + EW / 2}" y="${ny}" text-anchor="middle"${compact ? ' style="font-size:20px"' : ""}>${name}</text>`;
+        <text class="name" x="${EX + EW / 2}" y="${ny}" text-anchor="middle"${compact ? ` style="font-size:${z.compact ? 18 : 20}px"` : ""}>${name}</text>`;
     });
 
     /* Außengerät (gezeichnet, 3D) */
@@ -788,10 +871,11 @@ class HeatpumpFlowCard extends HTMLElement {
         <rect class="u-edge" x="40" y="380" width="270" height="230" rx="6"/>
       </g>`;
 
-    /* Mischer im Innengerät: Speicher und optional Bypass */
-    const mixKeys = ["zone1_mixer", "bypass_valve"].filter(has);
+    /* Mischer im Innengerät: Speicher (Mischer und/oder Speicherpumpe) und optional Bypass */
+    const mixKeys = [has("zone1_mixer") || has("dhw_pump_speed") ? "zone1_mixer" : null, has("bypass_valve") ? "bypass_valve" : null].filter(Boolean);
     const twoMix = mixKeys.length === 2;
 
+    const rodKeys = HP_ROD_KEYS.filter(has);
     /* Speicher mit Innengerät (gezeichnet) */
     let coilF = "", coilB = "", coilH = "";
     for (let y = 412; y <= 584; y += 11) {
@@ -812,12 +896,17 @@ class HeatpumpFlowCard extends HTMLElement {
       <line class="t-pipe" x1="540" y1="398" x2="540" y2="592"/>
       <path class="coil" d="${coilF}"/>
       <path class="coil-hl" d="${coilH}"/>
-      ${has("heater_rod") ? `
-      <g class="heater" data-on="heater_rod"${ek("heater_rod")}>
-        <rect class="rod-glow" x="597" y="384" width="20" height="186" rx="10" ${blur}/>
-        <rect class="rod" x="603" y="380" width="9" height="182" rx="4.5"/>
-        <rect class="rod-tint" x="603" y="380" width="9" height="182" rx="4.5"/>
-      </g>` : ""}
+      ${rodKeys.length ? `
+      <rect class="rod" x="603" y="380" width="9" height="182" rx="4.5"${ek(rodKeys[0])}/>
+      ${rodKeys.map((k, n) => {
+        /* Stufe 1 unten, weitere darüber; bei einer Stufe der ganze Stab */
+        const seg = 182 / rodKeys.length, y1 = 380 + 182 - seg * (n + 1) + (rodKeys.length > 1 && n < rodKeys.length - 1 ? 2 : 0), hh = seg - (rodKeys.length > 1 ? 4 : 0);
+        return `<g class="heater" data-on="${k}"${ek(k)}>
+          <rect class="rod-glow" x="597" y="${(y1 + 4).toFixed(1)}" width="20" height="${(hh + 4).toFixed(1)}" rx="10" ${blur}/>
+          <rect class="rod-tint" x="603" y="${y1.toFixed(1)}" width="9" height="${hh.toFixed(1)}" rx="4.5"/>
+          ${rodKeys.length > 1 ? `<rect class="rod-hit" x="598" y="${y1.toFixed(1)}" width="19" height="${hh.toFixed(1)}"/>` : ""}
+        </g>`;
+      }).join("")}` : ""}
       <path class="t-side" d="M638 ${PY + 6} L654 ${PY - 6} V${PY + 70} L638 ${PY + 80} Z"/>
       <path class="t-top" d="M468 ${PY} L482 ${PY - 11} H652 L638 ${PY} Z"/>
       <rect class="t-head" x="460" y="${PY}" width="180" height="82" rx="12"/>
@@ -825,13 +914,17 @@ class HeatpumpFlowCard extends HTMLElement {
       ${ports}
       <rect class="t-display" x="474" y="314" width="${twoMix ? 64 : 94}" height="48" rx="6"/>
       <path d="M478 318 H${twoMix ? 526 : 540} L${twoMix ? 504 : 512} 358 H478 Z" fill="url(#${u}-glass)"/>
+      ${has("dhw_pump_speed") ? `
+      <g${ek("dhw_pump_speed")}>
+        <text class="dispval" data-fit="${twoMix ? 56 : 84}" x="${twoMix ? 506 : 521}" y="345" text-anchor="middle" data-val="dhw_pump_speed">–</text>
+      </g>` : `
       <g class="leds" data-on="compressor">
         <rect class="led" x="484" y="324" width="${twoMix ? 30 : 40}" height="5" rx="2"/>
         <rect class="led" x="484" y="335" width="${twoMix ? 40 : 56}" height="5" rx="2"/>
         <rect class="led" x="484" y="346" width="28" height="5" rx="2"/>
         <rect class="led" x="${twoMix ? 520 : 548}" y="324" width="12" height="12" rx="3"/>
-      </g>
-      ${mixKeys.map((k, n) => hpMixer(k, k === "bypass_valve" ? T.bypass : T.tank, twoMix ? (n ? 616 : 568) : 603, 337, twoMix ? 0.85 : 1, ek)).join("")}`;
+      </g>`}
+      ${mixKeys.map((k, n) => hpMixer(k, k === "bypass_valve" ? T.bypass : T.tank, twoMix ? (n ? 616 : 568) : 603, 337, twoMix ? 0.85 : 1, ek, "", "", has, false)).join("")}`;
 
     /* Zapfstelle: Wand-Auslaufventil mit Gewinde, Sechskant, Kreuzgriff und Schlauchtülle */
     const tap = `
@@ -859,22 +952,21 @@ class HeatpumpFlowCard extends HTMLElement {
     const chipDefs = [
       ["compressor", "#22c55e"], ["defrost", "#38bdf8"], ["dhw_active", "#f59e0b"],
       ["dhw_boost", "#ef4444"], ["heater_rod", "#f97316"], ["circulation", "#a78bfa"],
-    ].filter(([k]) => has(k));
+    ].filter(([k]) => k === "heater_rod" ? rodKeys.length : has(k));
     const CW = 150, CG = 10;
     const cx0 = 500 - (chipDefs.length * CW + (chipDefs.length - 1) * CG) / 2;
-    const chipY = 704;
+    const zBottom = zones.reduce((m, z) => Math.max(m, z.ny || 0), 0);
+    const yOff = Math.max(0, zBottom - 662);
+    const chipY = 704 + yOff;
     const chips = chipDefs.map(([k, col], n) => {
       const x = cx0 + n * (CW + CG);
-      return `<g class="chip" data-on="${k}"${ek(k)} style="--chip-c:${col}">
-        <rect x="${x}" y="${chipY}" width="${CW}" height="34" rx="17"/>
-        <circle cx="${x + 19}" cy="${chipY + 17}" r="5.5"/>
-        <text x="${x + 33}" y="${chipY + 23}">${T[k]}</text></g>`;
+      return hpChip(k, col, x, chipY, CW, T, ek, rodKeys);
     }).join("");
 
     /* Untere Leiste */
     const bottomKeys = ["power", "heat_power", "cop", "mode", "sg_ready"].filter(has);
-    const statY = chipDefs.length ? 754 : 700;
-    const H = bottomKeys.length ? statY + 72 : chipDefs.length ? 750 : 700;
+    const statY = (chipDefs.length ? 754 : 700) + yOff;
+    const H = (bottomKeys.length ? statY + 72 : chipDefs.length ? 750 : 700) + (bottomKeys.length ? 0 : yOff);
     const gap = 12, bw = bottomKeys.length ? (940 - gap * (bottomKeys.length - 1)) / bottomKeys.length : 0;
     const stats = bottomKeys.map((k, n) => {
       const x = 30 + n * (bw + gap);
@@ -892,7 +984,7 @@ class HeatpumpFlowCard extends HTMLElement {
       ${label("pressure", AX1, 156, "", "middle")}
       ${label("vl_temp", 206, 345, T.vl, "end")}
       ${label("rl_temp", 282, 345, T.rl, "start")}
-      ${small("pump_speed", 284, 306, "start", "primary")}
+      ${spd("pump", 284, 306, "start", "primary")}
       <text class="l" x="${AX2 + 15}" y="104" text-anchor="middle">${T.dhw}</text>
       ${has("dhw_temp") || has("dhw_setpoint") ? `<text x="${AX2 + 15}" y="156" text-anchor="middle">
         ${has("dhw_temp") ? `<tspan class="v" data-val="dhw_temp"${ek("dhw_temp")}>–</tspan>` : ""}
@@ -903,7 +995,7 @@ class HeatpumpFlowCard extends HTMLElement {
       <text class="name" x="175" y="662" text-anchor="middle">${T.unit}</text>
       <text class="name" x="550" y="662" text-anchor="middle">${T.tank}</text>`;
 
-    const primaryKey = has("pump") ? "pump" : has("pump_speed") ? "pump_speed" : null;
+    const primaryKey = has("pump") ? "pump" : has("pump_speed") ? "pump_speed" : has("pump_rpm") ? "pump_rpm" : null;
     const lg = (id, x2, y2, stops) => `<linearGradient id="${u}-${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, col]) => `<stop offset="${o}" stop-color="${col}"/>`).join("")}</linearGradient>`;
 
     this.shadowRoot.innerHTML = `
@@ -1009,7 +1101,7 @@ class HeatpumpFlowCard extends HTMLElement {
 
   _bgKey() {
     const c = this._config, mode = this._bgMode();
-    if (mode === "altherma") return c.heating_type === "both" ? null : `builtin:${c.heating_type === "floor" ? "altherma_floor" : "altherma_radiator"}`;
+    if (mode === "altherma") return c.heating_type === "both" || c.heating_type === "multi" ? null : `builtin:${c.heating_type === "floor" ? "altherma_floor" : "altherma_radiator"}`;
     if (mode === "custom") {
       const v = c.background_image;
       const src = v && typeof v === "object" ? v.media_content_id || v.url : v;
@@ -1086,7 +1178,7 @@ class HeatpumpFlowCard extends HTMLElement {
     const anc = (a, d = "middle") => (["start", "middle", "end"].includes(a) ? a : d);
     const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
     const known = (k) => typeof k === "string" && /^[a-z][a-z0-9_]*$/.test(k) &&
-      (own(HP_IMG_DEFAULT.labels, k) || own(HP_I18N.de.lbl, k) || /^zone\d_(vl_temp|rl_temp|pump_speed|pump|mixer)$/.test(k));
+      (own(HP_IMG_DEFAULT.labels, k) || own(HP_I18N.de.lbl, k) || /^zone\d_(vl_temp|rl_temp|pump_speed|pump_rpm|pump|mixer)$/.test(k));
     const X = (p) => (Number(p) * W) / 100, Y = (p) => (Number(p) * IH) / 100;
     const pts = (s) => String(s).trim().split(/\s+/).map((pr) => pr.split(",").map(Number)).filter((a) => a.length === 2 && !a.some(isNaN));
     const dOf = (s) => pts(s).map(([x, y], n) => `${n ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join(" ");
@@ -1111,7 +1203,7 @@ class HeatpumpFlowCard extends HTMLElement {
       ["primary_vl", "primary", "h", true], ["primary_rl", "primary", "c", true],
       ["circ", "circ", "h", has("circulation")], ["soft", "soft", "c", !!c.softener],
       ["z1_vl", "z1", "h", true], ["z1_rl", "z1", "c", true],
-      ["z2_vl", "z2", "h", c.heating_type === "both"], ["z2_rl", "z2", "c", c.heating_type === "both"],
+      ...[2, 3, 4].flatMap((i) => [[`z${i}_vl`, `z${i}`, "h", hpZoneCount(c) >= i], [`z${i}_rl`, `z${i}`, "c", hpZoneCount(c) >= i]]),
     ];
     const flows = flowDefs.filter(([k, , , show]) => show && F[k]).map(([k, flag, col]) => {
       const d = dOf(F[k]);
@@ -1123,8 +1215,8 @@ class HeatpumpFlowCard extends HTMLElement {
     }).join("");
 
     /* Pumpen: komplett dynamisch, nur wenn eine Entität hinterlegt ist */
-    const zkey = (i) => has(`zone${i}_pump`) ? `zone${i}_pump` : has(`zone${i}_pump_speed`) ? `zone${i}_pump_speed` : null;
-    const pumpKeys = { primary: has("pump") ? "pump" : has("pump_speed") ? "pump_speed" : null, z1: zkey(1), z2: zkey(2), circ: has("circulation") ? "circulation" : null };
+    const zkey = (i) => i > hpZoneCount(c) ? null : has(`zone${i}_pump`) ? `zone${i}_pump` : has(`zone${i}_pump_speed`) ? `zone${i}_pump_speed` : has(`zone${i}_pump_rpm`) ? `zone${i}_pump_rpm` : null;
+    const pumpKeys = { primary: has("pump") ? "pump" : has("pump_speed") ? "pump_speed" : has("pump_rpm") ? "pump_rpm" : null, z1: zkey(1), z2: zkey(2), z3: zkey(3), z4: zkey(4), circ: has("circulation") ? "circulation" : null };
     const pumps = Object.entries(pumpKeys).filter(([f, k]) => k && P[f]).map(([f, k]) => {
       const [px, py, pr] = P[f]; const cx = X(px), cy = Y(py), r = X(pr || 1.7);
       return `<g class="pump" data-on="${f}"${ek(k)}>
@@ -1140,10 +1232,10 @@ class HeatpumpFlowCard extends HTMLElement {
 
     /* Mischer im Innengerät */
     let mixer = "";
-    const mixKeys = ["zone1_mixer", "bypass_valve"].filter(has);
+    const mixKeys = [has("zone1_mixer") || has("dhw_pump_speed") ? "zone1_mixer" : null, has("bypass_valve") ? "bypass_valve" : null].filter(Boolean);
     mixKeys.forEach((k, n) => {
       const pos = mixKeys.length === 2 ? one(n ? "mixer2" : "mixer1") : one("mixer");
-      if (pos) mixer += hpMixer(k, k === "bypass_valve" ? T.bypass : T.tank, X(pos[0]), Y(pos[1]), mixKeys.length === 2 ? 0.9 : 1, ek, " ov", halo);
+      if (pos) mixer += hpMixer(k, k === "bypass_valve" ? T.bypass : T.tank, X(pos[0]), Y(pos[1]), mixKeys.length === 2 ? 0.9 : 1, ek, " ov", halo, has, true, mixKeys.length === 2 && !has("zone1_mixer"));
     });
 
     /* Lüfter: halbtransparente drehende Flügel */
@@ -1191,26 +1283,46 @@ class HeatpumpFlowCard extends HTMLElement {
     /* Heizstab */
     let rod = "";
     const hp = one("heater");
-    if (hp && has("heater_rod")) {
+    const rodKeys = HP_ROD_KEYS.filter(has);
+    if (hp && rodKeys.length) {
       const [x1, y1, x2, y2] = hp.map(Number);
       const rx0 = Math.min(X(x1), X(x2)), ry0 = Math.min(Y(y1), Y(y2)), rw = Math.abs(X(x2) - X(x1)), rh = Math.abs(Y(y2) - Y(y1));
-      rod = `<g class="ovrod" data-on="heater_rod"${ek("heater_rod")}>
-        <rect class="ovrod-glow" x="${rx0 - 9}" y="${ry0 - 9}" width="${rw + 18}" height="${rh + 18}" rx="9" filter="url(#${u}-blur)"/>
-        <rect class="ovrod-core" x="${rx0 - 3}" y="${ry0}" width="${rw + 6}" height="${rh}" rx="3"/></g>`;
+      const vert = rh >= rw, n0 = rodKeys.length, gap = n0 > 1 ? 4 : 0;
+      /* Stufe 1 unten (bzw. links), weitere darüber */
+      rod = rodKeys.map((k, n) => {
+        const seg = (vert ? rh : rw) / n0;
+        const sx = vert ? rx0 : rx0 + seg * n, sy = vert ? ry0 + rh - seg * (n + 1) : ry0;
+        const sw = vert ? rw : seg - gap, sh = vert ? seg - gap : rh;
+        return `<g class="ovrod" data-on="${k}"${ek(k)}>
+        <rect class="ovrod-glow" x="${sx - 9}" y="${sy - 9}" width="${sw + 18}" height="${sh + 18}" rx="9" filter="url(#${u}-blur)"/>
+        <rect class="ovrod-core" x="${sx - 3}" y="${sy}" width="${sw + 6}" height="${sh}" rx="3"/></g>`;
+      }).join("");
     }
 
     /* Heizkörper / FBH: warmes Leuchten + aufsteigende Wärme */
-    const emit = ["z1", "z2"].filter((z) => E[z] && (z === "z1" || c.heating_type === "both")).map((z) => {
+    const emit = ["z1", "z2", "z3", "z4"].filter((z) => E[z] && Number(z[1]) <= hpZoneCount(c)).map((z) => {
       const [x, y, w, h] = E[z].map(Number); const x0 = X(x), y0 = Y(y), ww = X(w), hh = Y(h);
       const wv = [0.2, 0.5, 0.8].map((f, n) => `<path class="wave" style="animation-delay:${n * 0.6}s" d="M${x0 + ww * f} ${y0 - 6} q 7 -6 0 -12 q -7 -6 0 -12"/>`).join("");
-      return `<g class="emitter" data-on="${z}"${ek(zkey(z === "z1" ? 1 : 2))}><rect class="ovemit" x="${x0}" y="${y0}" width="${ww}" height="${hh}" rx="8" filter="url(#${u}-blur)"/>${wv}</g>`;
+      return `<g class="emitter" data-on="${z}"${ek(zkey(Number(z[1])))}><rect class="ovemit" x="${x0}" y="${y0}" width="${ww}" height="${hh}" rx="8" filter="url(#${u}-blur)"/>${wv}</g>`;
     }).join("");
 
     /* Werte */
-    const tags = { vl_temp: ["h", T.vl], rl_temp: ["c", T.rl], zone1_vl_temp: ["h"], zone1_rl_temp: ["c"], zone2_vl_temp: ["h"], zone2_rl_temp: ["c"] };
+    const tags = { vl_temp: ["h", T.vl], rl_temp: ["c", T.rl] };
+    const spdFlag = { pump_speed: "primary", pump_rpm: "primary" };
+    [1, 2, 3, 4].forEach((i) => {
+      tags[`zone${i}_vl_temp`] = ["h"]; tags[`zone${i}_rl_temp`] = ["c"];
+      spdFlag[`zone${i}_pump_speed`] = spdFlag[`zone${i}_pump_rpm`] = `z${i}`;
+    });
+    /* Drehzahl: eigene Position oder unter der Leistung */
+    ["pump", "zone1_pump", "zone2_pump", "zone3_pump", "zone4_pump"].forEach((b) => {
+      const q = L[b + "_speed"];
+      const mine = ov.labels && own(ov.labels, b + "_rpm");
+      if (!has(b + "_rpm") || mine || !Array.isArray(q)) return;
+      if (!has(b + "_speed")) L[b + "_rpm"] = q;
+      else if (!L[b + "_rpm"]) L[b + "_rpm"] = [q[0], Number(q[1]) + 3.4, q[2]];
+    });
     const pref = { dhw_setpoint: T.set + " " };
-    const spdFlag = { pump_speed: "primary", zone1_pump_speed: "z1", zone2_pump_speed: "z2" };
-    const skip = ["softener", "softener2", "softener3", "leak", "indoor_temp", "outdoor_temp", "zone1_mixer", "bypass_valve"];
+    const skip = ["softener", "softener2", "softener3", "leak", "indoor_temp", "outdoor_temp", "zone1_mixer", "bypass_valve", "dhw_pump_speed", ...HP_ROD_KEYS];
     const labels = Object.entries(L).filter(([k, p]) => known(k) && !skip.includes(k) && has(k) && Array.isArray(p)).map(([k, p]) => {
       const x = X(p[0]), y = Y(p[1]), anchor = anc(p[2]);
       if (tags[k]) {
@@ -1218,9 +1330,9 @@ class HeatpumpFlowCard extends HTMLElement {
         return `<g class="tag ${cls}" data-cx="${x}"${ek(k)}><rect x="${x - 40}" y="${y - 14}" width="80" height="28" rx="14"/>
           <text x="${x}" y="${y + 6}" text-anchor="middle">${pre ? `<tspan class="tp">${pre}</tspan>` : ""}<tspan data-val="${k}">–</tspan></text></g>`;
       }
-      const fl = spdFlag[k];
+      const fl = spdFlag[k], rpm = /_rpm$/.test(k);
       const big = !(fl || k === "zone1_mixer" || k === "zone2_mixer" || k === "dhw_setpoint");
-      return `<text ${halo} class="ovt${big ? "" : " small"}${fl ? " spd" : ""}"${fl ? ` data-on="${fl}"` : ""} x="${x}" y="${y}" text-anchor="${anchor}"${ek(k)}>${pref[k] ? `<tspan class="ovl">${pref[k]}</tspan>` : ""}<tspan data-val="${k}">–</tspan></text>`;
+      return `<text ${halo} class="ovt${big ? "" : " small"}${rpm ? " rpm" : ""}${fl ? " spd" : ""}"${fl ? ` data-on="${fl}"` : ""} x="${x}" y="${y}" text-anchor="${anchor}"${ek(k)}>${pref[k] ? `<tspan class="ovl">${pref[k]}</tspan>` : ""}<tspan data-val="${k}">–</tspan></text>`;
     }).join("");
 
     /* Haus-Symbol mit Innen- und Außentemperatur */
@@ -1269,13 +1381,12 @@ class HeatpumpFlowCard extends HTMLElement {
     }
 
     /* Chips & untere Leiste unterhalb des Bildes */
-    const chipDefs = [["compressor", "#22c55e"], ["defrost", "#38bdf8"], ["dhw_active", "#f59e0b"], ["dhw_boost", "#ef4444"], ["heater_rod", "#f97316"], ["circulation", "#a78bfa"]].filter(([k]) => has(k));
+    const chipDefs = [["compressor", "#22c55e"], ["defrost", "#38bdf8"], ["dhw_active", "#f59e0b"], ["dhw_boost", "#ef4444"], ["heater_rod", "#f97316"], ["circulation", "#a78bfa"]].filter(([k]) => k === "heater_rod" ? rodKeys.length : has(k));
     const CW = 150, CG = 10, cx0 = 500 - (chipDefs.length * CW + (chipDefs.length - 1) * CG) / 2;
     const chipY = IH + 16;
     const chips = chipDefs.map(([k, col], n) => {
       const x = cx0 + n * (CW + CG);
-      return `<g class="chip" data-on="${k}"${ek(k)} style="--chip-c:${col}"><rect x="${x}" y="${chipY}" width="${CW}" height="34" rx="17"/>
-        <circle cx="${x + 19}" cy="${chipY + 17}" r="5.5"/><text x="${x + 33}" y="${chipY + 23}">${T[k]}</text></g>`;
+      return hpChip(k, col, x, chipY, CW, T, ek, rodKeys);
     }).join("");
     const bottomKeys = ["power", "heat_power", "cop", "mode", "sg_ready"].filter(has);
     const statY = chipDefs.length ? chipY + 50 : IH + 16;
@@ -1348,23 +1459,30 @@ class HeatpumpFlowCard extends HTMLElement {
     };
     const dur = (p) => (p === null ? 1.2 : Math.max(0.35, 1.8 - 1.4 * p)).toFixed(2) + "s";
 
-    const primary = c.pump ? on("pump") : c.pump_speed ? (num("pump_speed") || 0) > 0 : on("compressor");
+    const primary = c.pump ? on("pump") : c.pump_speed ? (num("pump_speed") || 0) > 0 : c.pump_rpm ? (num("pump_rpm") || 0) > 0 : on("compressor");
     const zoneOn = (i) => {
       const p = `zone${i}_`;
       if (c[p + "pump"]) return on(p + "pump");
       if (c[p + "pump_speed"]) return (num(p + "pump_speed") || 0) > 0;
+      if (c[p + "pump_rpm"]) return (num(p + "pump_rpm") || 0) > 0;
       return primary && !on("dhw_active");
     };
-    const z1 = zoneOn(1), z2 = c.heating_type === "both" ? zoneOn(2) : false;
+    const nz = hpZoneCount(c);
+    const zf = [1, 2, 3, 4].map((i) => (i <= nz ? zoneOn(i) : false));
+    const [z1, z2, z3, z4] = zf;
+    const rodKeys = HP_ROD_KEYS.filter((k) => c[k]);
+    const rodOn = rodKeys.filter((k) => on(k)).length;
+    this.shadowRoot.querySelectorAll(".rodstage").forEach((el) => { el.textContent = rodOn ? ` ${rodOn}/${rodKeys.length}` : ""; });
 
     const flags = {
       compressor: on("compressor"),
       defrost: on("defrost"),
       fan: on("compressor") && !on("defrost"),
-      primary, z1, z2, zany: z1 || z2,
+      primary, z1, z2, z3, z4, zany: zf.some(Boolean),
       circ: on("circulation"),
       circulation: on("circulation"),
-      heater_rod: on("heater_rod"),
+      heater_rod: on("heater_rod"), heater_rod_2: on("heater_rod_2"), heater_rod_3: on("heater_rod_3"), heater_any: rodOn > 0,
+      dhwpump: (num("dhw_pump_speed") || 0) > 0,
       dhw_active: on("dhw_active"),
       dhw_boost: on("dhw_boost"),
       soft: (num("softener_flow") || 0) > 0 || (c.softener_status ? HP_SOFT_STATUS[String((st("softener_status") || {}).state || "").trim().toLowerCase()] === "regen" : false),
@@ -1420,11 +1538,10 @@ class HeatpumpFlowCard extends HTMLElement {
     }
 
     const s = this._svg.style;
-    const zd1 = dur(pct("zone1_pump_speed")), zd2 = dur(pct("zone2_pump_speed"));
+    const zd = [1, 2, 3, 4].map((i) => dur(pct(`zone${i}_pump_speed`)));
     s.setProperty("--primary-dur", dur(pct("pump_speed")));
-    s.setProperty("--z1-dur", zd1);
-    s.setProperty("--z2-dur", zd2);
-    s.setProperty("--zany-dur", z1 ? zd1 : zd2);
+    zd.forEach((d, n) => s.setProperty(`--z${n + 1}-dur`, d));
+    s.setProperty("--zany-dur", zd[Math.max(0, zf.indexOf(true))]);
     s.setProperty("--circ-dur", "1.2s");
     s.setProperty("--soft-dur", "1.4s");
 
@@ -1466,6 +1583,13 @@ class HeatpumpFlowCard extends HTMLElement {
         t.style.fontSize = "";
         const max = Number(r.getAttribute("width")) - 18, len = t.getComputedTextLength();
         if (len > max && len > 0) t.style.fontSize = `${Math.max(12, 26 * max / len).toFixed(1)}px`;
+      } catch (e) { /* noch nicht sichtbar */ }
+    });
+    this.shadowRoot.querySelectorAll("text[data-fit]").forEach((t) => {
+      try {
+        t.style.fontSize = "";
+        const max = Number(t.dataset.fit), len = t.getComputedTextLength();
+        if (len > max && len > 0) t.style.fontSize = `${Math.max(9, 14 * max / len).toFixed(1)}px`;
       } catch (e) { /* noch nicht sichtbar */ }
     });
     this.shadowRoot.querySelectorAll(".tag[data-cx]").forEach((g) => {
@@ -1569,8 +1693,13 @@ class HeatpumpFlowCardEditor extends HTMLElement {
         name: "heating_type",
         selector: { select: { mode: "dropdown", options: [
           { value: "radiator", label: t.opt.radiator }, { value: "floor", label: t.opt.floor }, { value: "both", label: t.opt.both },
+          { value: "multi", label: t.opt.multi },
         ] } },
       },
+      ...(this._config.heating_type === "multi" ? [{
+        name: "zone_count",
+        selector: { select: { mode: "dropdown", options: ["2", "3", "4"].map((v) => ({ value: v, label: v })) } },
+      }] : []),
       {
         name: "background",
         selector: { select: { mode: "dropdown", options: [
@@ -1585,14 +1714,17 @@ class HeatpumpFlowCardEditor extends HTMLElement {
   _schema2() {
     const t = this._t();
     const e = (name) => ({ name, selector: { entity: {} } });
-    const both = this._config.heating_type === "both";
+    const multi = this._config.heating_type === "multi";
+    const nz = hpZoneCount(this._config);
     const bgMode = this._bgMode();
     const zone = (i) => ({
       type: "expandable", name: `sec_zone${i}`, flatten: true,
-      title: `${t.sec.zone} ${i}` + (both ? (i === 1 ? ` (${t.opt.radiator})` : ` (${t.opt.floor})`) : ""),
+      title: `${t.sec.zone} ${i}` + (nz > 1 ? ` (${hpZoneKind(this._config, i) === "floor" ? t.opt.floor : t.opt.radiator})` : ""),
       schema: [
+        ...(multi ? [{ name: `zone${i}_type`, selector: { select: { mode: "dropdown", options: [
+          { value: "radiator", label: t.opt.radiator }, { value: "floor", label: t.opt.floor }] } } }] : []),
         { name: `zone${i}_name`, selector: { text: {} } },
-        e(`zone${i}_vl_temp`), e(`zone${i}_rl_temp`), e(`zone${i}_pump`), e(`zone${i}_pump_speed`),
+        e(`zone${i}_vl_temp`), e(`zone${i}_rl_temp`), e(`zone${i}_pump`), e(`zone${i}_pump_speed`), e(`zone${i}_pump_rpm`),
         ...(i === 1 ? [] : [e(`zone${i}_mixer`)]),
       ],
     });
@@ -1600,11 +1732,11 @@ class HeatpumpFlowCardEditor extends HTMLElement {
       { name: "theme_background", selector: { boolean: {} } },
       {
         type: "expandable", name: "sec_hp", flatten: true, title: t.sec.hp,
-        schema: ["outdoor_temp", "indoor_temp", "indoor_setpoint", "compressor", "defrost", "vl_temp", "rl_temp", "pump", "pump_speed", "pressure"].map(e),
+        schema: ["outdoor_temp", "indoor_temp", "indoor_setpoint", "compressor", "defrost", "vl_temp", "rl_temp", "pump", "pump_speed", "pump_rpm", "pressure"].map(e),
       },
       {
         type: "expandable", name: "sec_dhw", flatten: true, title: t.sec.dhw,
-        schema: ["dhw_temp", "dhw_setpoint", "tank_top_temp", "tank_bottom_temp", "zone1_mixer", "bypass_valve", "dhw_active", "dhw_boost", "heater_rod", "circulation"].map(e),
+        schema: ["dhw_temp", "dhw_setpoint", "tank_top_temp", "tank_bottom_temp", "zone1_mixer", "dhw_pump_speed", "bypass_valve", "dhw_active", "dhw_boost", "heater_rod", "heater_rod_2", "heater_rod_3", "circulation"].map(e),
       },
       {
         type: "expandable", name: "sec_soft", flatten: true, title: t.sec.soft,
@@ -1619,7 +1751,7 @@ class HeatpumpFlowCardEditor extends HTMLElement {
       },
       zone(1),
     ];
-    if (both) schema.push(zone(2));
+    for (let i = 2; i <= nz; i++) schema.push(zone(i));
     if (bgMode !== "drawn") {
       schema.push({
         type: "expandable", name: "sec_pos", flatten: true, title: t.ui.positions,
@@ -1631,9 +1763,9 @@ class HeatpumpFlowCardEditor extends HTMLElement {
 
   _label(s) {
     const t = this._t();
-    const m = /^zone(\d)_(name|vl_temp|rl_temp|pump_speed|pump|mixer)$/.exec(s.name || "");
+    const m = /^zone(\d)_(name|type|vl_temp|rl_temp|pump_speed|pump_rpm|pump|mixer)$/.exec(s.name || "");
     if (m && !(m[1] === "1" && m[2] === "mixer")) {
-      const map = { name: "zname", vl_temp: "zvl", rl_temp: "zrl", pump: "zpump", pump_speed: "zspeed", mixer: "zmixer" };
+      const map = { name: "zname", type: "ztype", vl_temp: "zvl", rl_temp: "zrl", pump: "zpump", pump_speed: "zspeed", pump_rpm: "zrpm", mixer: "zmixer" };
       return `${t.sec.zone} ${m[1]}: ${t.lbl[map[m[2]]]}`;
     }
     return t.lbl[s.name] || s.title || s.name;
@@ -1642,7 +1774,7 @@ class HeatpumpFlowCardEditor extends HTMLElement {
   _helper(s) {
     const t = this._t();
     if (/^zone\d_pump$/.test(s.name || "")) return t.help.zpump;
-    if (s.name === "background") return this._bgMode() === "altherma" && this._config.heating_type === "both" ? t.help.background : undefined;
+    if (s.name === "background") return this._bgMode() === "altherma" && hpZoneCount(this._config) > 1 ? t.help.background : undefined;
     return t.help[s.name];
   }
 
@@ -1683,7 +1815,8 @@ class HeatpumpFlowCardEditor extends HTMLElement {
       this._form2 = this._makeForm();
       this.append(st, this._form1, this._panel, this._form2);
     }
-    for (const f of [this._form1, this._form2]) { f.hass = this._hass; f.data = this._config; }
+    const data = this._config.heating_type === "multi" ? { ...this._config, zone_count: String(hpZoneCount(this._config)) } : this._config;
+    for (const f of [this._form1, this._form2]) { f.hass = this._hass; f.data = data; }
     this._form1.schema = this._schema1();
     this._form2.schema = this._schema2();
     this._renderPanel();
